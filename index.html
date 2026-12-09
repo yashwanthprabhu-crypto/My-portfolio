@@ -153,19 +153,6 @@ section{margin-bottom:88px}
 .chip i{font-size:14px}
 @media(min-width:761px){.plist>li:nth-child(even) .shot{order:2}}
 @media(max-width:760px){.proj{grid-template-columns:1fr;gap:24px}}
-.xwrap{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:28px;align-items:start}
-.xcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px;display:grid;gap:12px;justify-items:start}
-.xav{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;background:var(--soft);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
-.xid{display:grid}.xid b{font:600 18px Fraunces,Georgia,serif}.xid span{font:13px "JetBrains Mono",monospace;color:var(--mute)}
-.xcard p{margin:0;font-size:15px;color:var(--mute)}
-.xfeed{min-height:200px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--ink) 20%,transparent);display:grid;align-content:center;overflow:hidden}
-.xfeed.live{border:0;align-content:start}
-.xstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
-.xstrip:empty{display:none}
-.xstrip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.xempty{margin:0;padding:24px;text-align:center;color:var(--mute);font-size:15px}
-.xempty a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){.xwrap{grid-template-columns:1fr}}
 .erow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:26px 0;border-block:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .erow h3{font:600 clamp(20px,2vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
 .erow p{font:italic 300 17px Fraunces,Georgia,serif;color:var(--acc);margin:4px 0 0}
@@ -231,8 +218,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 28px;font-size:14px;color
    .fx-bg  fixed black layer with two ember glows that drift, swap sides as you scroll (--p = scroll progress 0..1),
            and a soft glow that follows the mouse (--mx/--my). Dot grid fades in from the top.
    .fx-prog thin ember scroll-progress bar under the nav.
-   .fx     added to <html> by the script (skipped for reduced motion): hero entrance + scroll reveals.
-   .fx-burst ring + sparks wherever you click. */
+   .fx     added to <html> by the script (skipped for reduced motion): hero entrance + scroll reveals. */
 .fx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .fx-bg i{position:absolute;border-radius:50%}
 .fx-bg .b1{width:70vmax;height:70vmax;right:-24vmax;top:-30vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 34%,transparent),transparent 62%);translate:calc(var(--p,0)*-55vw) calc(var(--p,0)*45vh);animation:fxdrift 16s ease-in-out infinite alternate}
@@ -243,8 +229,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 28px;font-size:14px;color
 @keyframes fxdrift{to{transform:translate(-5vmax,4vmax) scale(1.12)}}
 .fx-prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--ember),var(--acc),hsl(38 95% 66%));transform-origin:0 50%;scale:var(--p,0) 1;pointer-events:none}
 h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cards a:hover,.xcard:hover{box-shadow:0 0 0 1px var(--acc),0 14px 40px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
-.cards a,.xcard{transition:border-color .15s,box-shadow .25s}
+.cards a:hover{box-shadow:0 0 0 1px var(--acc),0 14px 40px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
+.cards a{transition:border-color .15s,box-shadow .25s}
 .call,.pill,.send{transition:scale .15s,box-shadow .25s}
 .call:hover,.send:hover{box-shadow:0 0 24px -4px color-mix(in srgb,var(--acc) 70%,transparent)}
 .call:active,.pill:active,.send:active{scale:.95}
@@ -258,13 +244,6 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
 .fx .sh.in h2::after{scale:1 1}
 .fx .plist>li .shot{scale:.92;transition:scale 1.1s cubic-bezier(.2,.7,.2,1)}
 .fx .plist>li.in .shot{scale:1}
-/* click burst */
-.fx-burst{position:fixed;left:0;top:0;z-index:100;pointer-events:none}
-.fx-ring{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--acc);animation:fxring .6s ease-out forwards}
-@keyframes fxring{to{transform:scale(6);opacity:0;border-width:.5px}}
-.fx-spark{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:fxspark .7s cubic-bezier(.1,.6,.3,1) forwards}
-.fx-spark:nth-child(odd){background:hsl(38 95% 66%)}
-@keyframes fxspark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fx-bg i{animation:none;translate:none}.fx-bg .b3{display:none}}
 </style>
 </head>
@@ -419,24 +398,8 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
       </div>
     </section>
 
-    <section id="recent">
-      <div class="sh"><span class="n">06</span><div style="flex:1"><h2>Recently</h2><p>What I've been up to lately, straight from X.</p></div></div>
-      <div class="xwrap">
-        <div class="xcard">
-          <img class="xav" src="avatar.jpg" width="56" height="56" alt="Yashwanth's profile picture" loading="lazy" decoding="async">
-          <div class="xid"><b>Yashwanth</b><span>@Yashprabhu01</span></div>
-          <p>Swims, treks, cafes and whatever I'm building this week. I post the day-to-day on X.</p>
-          <a class="send" href="https://x.com/Yashprabhu01">Follow on X ↗</a>
-        </div>
-        <div class="xfeed" id="xfeed">
-          <div class="xstrip" id="xstrip"></div>
-          <p class="xempty" id="xempty">My latest posts and photos from X show up here on the live site. <a href="https://x.com/Yashprabhu01">See them on X ↗</a></p>
-        </div>
-      </div>
-    </section>
-
     <section id="education">
-      <div class="sh"><span class="n">07</span><h2>Education</h2></div>
+      <div class="sh"><span class="n">06</span><h2>Education</h2></div>
       <div class="erow">
         <div><h3>PES University, Bengaluru</h3><p>B.Tech, Electrical and Electronics Engineering · Minors in AI/ML and Cloud</p></div>
         <time class="when">2021 – 2025</time>
@@ -444,12 +407,12 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
     </section>
 
     <section id="stack">
-      <div class="sh"><span class="n">08</span><h2>Stack</h2></div>
+      <div class="sh"><span class="n">07</span><h2>Stack</h2></div>
       <div class="srows" id="slist"></div>
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="n">09</span><h2>Contact</h2></div>
+      <div class="sh"><span class="n">08</span><h2>Contact</h2></div>
       <div class="cbox">
         <p class="meta">Say hello</p>
         <h3>Tell me what you're building.</h3>
@@ -488,7 +451,7 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
   <div class="wrap">
     <div class="fgrid">
       <div><p class="fbig">Yashwanth Prabhu</p><p style="margin:0">Wires to weights. EEE grad, ex-fintech engineer, former barista.</p></div>
-      <div><h4 class="meta">Site</h4><ul><li><a href="#history">About me</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#beyond">Beyond code</a></li><li><a href="#recent">Recently</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4 class="meta">Site</h4><ul><li><a href="#history">About me</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#beyond">Beyond code</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4 class="meta">Connect</h4><ul><li><a href="https://linkedin.com/in/yashwanthprabhu">LinkedIn</a></li><li><a href="https://x.com/Yashprabhu01">X / Twitter</a></li><li><a href="mailto:yashwanthprabhu2021@gmail.com">Email</a></li></ul></div>
       <div><h4 class="meta">Now</h4><ul><li>Building Careledger</li><li>Robots and embedded systems</li></ul></div>
     </div>
@@ -614,22 +577,6 @@ cf.addEventListener('submit',async ev=>{
  finally{sendBtn.disabled=false}
 });
 
-/* Recently: photos you add here show as a strip; on the hosted site the X timeline loads below */
-const XPHOTOS=[];
-{
- const strip=document.getElementById('xstrip'),feed=document.getElementById('xfeed'),empty=document.getElementById('xempty');
- XPHOTOS.forEach(src=>{const i=new Image();i.src=src;i.alt='Recent photo';i.loading='lazy';strip.appendChild(i)});
- if(XPHOTOS.length)empty.hidden=true;
- if(!/claude\.ai|claudeusercontent|claudemcpcontent/.test(location.hostname)){
-  const a=document.createElement('a');a.className='twitter-timeline';a.href='https://twitter.com/Yashprabhu01';a.textContent='Posts by @Yashprabhu01';
-  a.dataset.height='620';a.dataset.chrome='noheader nofooter transparent';a.dataset.theme='dark';
-  const box=document.createElement('div');box.appendChild(a);box.hidden=true;feed.appendChild(box);
-  const sc=document.createElement('script');sc.async=true;sc.src='https://platform.twitter.com/widgets.js';
-  sc.onload=()=>window.twttr?.events?.bind('rendered',()=>{box.hidden=false;feed.classList.add('live');if(!XPHOTOS.length)empty.hidden=true});
-  document.body.appendChild(sc);
- }
-}
-
 /* resume viewer + download */
 const rv=document.getElementById('rv'),rvNote=document.getElementById('rv-note'),rvImg=rv.querySelector('img[data-src]');
 /* the resume image is ~530 KB, so it is only fetched the first time the viewer opens */
@@ -646,7 +593,7 @@ document.getElementById('rv-dl').addEventListener('click',async e=>{
 }
 </script>
 <script>
-/* motion: background layer, scroll progress, hero entrance, scroll reveals, cursor glow, click bursts */
+/* motion: background layer, scroll progress, hero entrance, scroll reveals, cursor glow */
 {
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
  const bg=document.createElement('div');bg.className='fx-bg';bg.setAttribute('aria-hidden','true');bg.innerHTML='<i class="b1"></i><i class="b2"></i><i class="b3"></i>';document.body.prepend(bg);
@@ -659,22 +606,14 @@ document.getElementById('rv-dl').addEventListener('click',async e=>{
  if(!still){
   root.classList.add('fx');
   document.querySelectorAll('.hero .toprow,.hero .hgrid>div>:not(.bul),.hero .bul li,.hero .portrait,.hero .strip').forEach((el,i)=>{el.classList.add('fx-h');el.style.animationDelay=(i*70)+'ms'});
-  const targets=document.querySelectorAll('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.cafe,.xwrap>*,.erow,.srow,.cbox>*,.cards>*,.fgrid>*');
+  const targets=document.querySelectorAll('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.cafe,.erow,.srow,.cbox>*,.cards>*,.fgrid>*');
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  targets.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.xwrap>*,.srow,.cbox>*,.cards>*,.fgrid>*'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6));el.classList.add('fx-r');rio.observe(el)});
+  targets.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.srow,.cbox>*,.cards>*,.fgrid>*'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6));el.classList.add('fx-r');rio.observe(el)});
 
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
    addEventListener('pointermove',e=>{bg.style.setProperty('--mx',e.clientX);bg.style.setProperty('--my',e.clientY);bg.classList.add('m')},{passive:true});
    document.documentElement.addEventListener('mouseleave',()=>bg.classList.remove('m'));
   }
-
-  addEventListener('pointerdown',e=>{
-   if(e.button!==0||e.target.closest('canvas,input,textarea,dialog'))return;
-   const b=document.createElement('div');b.className='fx-burst';b.style.translate=e.clientX+'px '+e.clientY+'px';
-   let h='<span class="fx-ring"></span>';
-   for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.random()*.5,r=26+Math.random()*30;h+=`<span class="fx-spark" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px"></span>`}
-   b.innerHTML=h;document.body.appendChild(b);setTimeout(()=>b.remove(),800);
-  },{passive:true});
  }
 }
 </script>
