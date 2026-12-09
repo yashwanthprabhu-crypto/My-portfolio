@@ -20,7 +20,7 @@ then open http://localhost:8000/ (VS Code "Live Server" works too).
 
 ## Settings (in index.html)
 - **Colours** — the `:root` line at the top of the `<style>` block. `--acc` is the main ember accent, `--ember` the deep second glow; changing those two recolours the site. The site is dark-only. Use hex, `rgb()` or `hsl()` for `--acc`: the globe reads it back from the browser as `rgb()`.
-- **`FORM_KEY`** (script) — Web3Forms access key for the contact form (free at web3forms.com). Web3Forms keys are meant to be public in page code. While it is empty the form validates input but then shows a "couldn't send" note pointing to email.
+- **`FORM_KEY`** (script) — Web3Forms access key for the contact form (free at web3forms.com). Set; messages go to the inbox registered with that key. Web3Forms keys are meant to be public in page code. If it is ever emptied, the form validates input but then shows a "couldn't send" note pointing to email.
 - **`XPHOTOS`** (script) — image paths for the "Recently" photo strip.
 
 ## Motion
@@ -30,7 +30,7 @@ The second `<script>` adds the background glows, scroll progress bar, section re
 Google Fonts, Devicon (jsDelivr) and d3 (cdnjs) load from CDNs; Devicon and d3 are pinned with Subresource Integrity hashes, so bumping a version means updating its `integrity` attribute. The X timeline widget loads from platform.twitter.com and the form posts to api.web3forms.com.
 
 ## Before going live
-- Set `FORM_KEY`, or the contact form cannot send.
+- In the Web3Forms dashboard, change the form's website from `localhost` to the live address once it is known.
 
 ## Hosting
 Push to a GitHub repo and turn on GitHub Pages (Settings > Pages > deploy from branch), or import the repo into Vercel.
