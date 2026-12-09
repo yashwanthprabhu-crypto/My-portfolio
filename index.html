@@ -33,7 +33,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 nav{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 nav .wrap{display:flex;align-items:center;gap:8px 22px;min-height:56px;flex-wrap:wrap}
-nav .me{font:700 18px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-right:auto}
+nav .me{font:700 18px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-right:auto;display:grid;gap:3px}
+nav .me small{font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
 nav .links a{font-size:14px;color:var(--mute);padding:8px 0}
 nav .links a:hover{color:var(--ink)}
@@ -268,7 +269,7 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
 <body>
 <nav>
   <div class="wrap">
-    <a class="me" href="#home">Yashwanth</a>
+    <a class="me" href="#home">Yashwanth<small>Prabhu</small></a>
     <div class="links">
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
@@ -291,7 +292,7 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
     <div class="hgrid">
       <div>
         <p class="meta lead"><span class="dot"></span>About me</p>
-        <h1><span class="wave">hey, I'm</span> <span class="nm">Yashwanth</span></h1>
+        <h1><span class="wave">hi, I'm</span> <span class="nm">Yash</span></h1>
         <p class="tagline">Wires to weights.</p>
         <ul class="bul">
           <li><span class="dot"></span><span>Electrical engineer turned software builder: from circuits and microcontrollers to backends and AI models.</span></li>
