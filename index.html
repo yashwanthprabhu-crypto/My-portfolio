@@ -153,6 +153,24 @@ section{margin-bottom:88px}
 .chip i{font-size:14px}
 @media(min-width:761px){.plist>li:nth-child(even) .shot{order:2}}
 @media(max-width:760px){.proj{grid-template-columns:1fr;gap:24px}}
+.xwrap{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:28px;align-items:start}
+.xcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px;display:grid;gap:12px;justify-items:start}
+.xav{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;background:var(--soft);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
+.xid{display:grid}.xid b{font:600 18px Fraunces,Georgia,serif}.xid span{font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.xcard p{margin:0;font-size:15px;color:var(--mute)}
+.ama{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px;display:grid;gap:12px}
+.ama .meta,.ama h3,.ama .s{margin:0}
+.ama h3{font:600 clamp(20px,2vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.ama .s{font-size:14px;color:var(--mute)}
+.ama textarea{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:120px;width:100%;resize:vertical}
+.ama textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.ama textarea::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ama .fmsg{margin:0;min-height:0}
+.ama .fmsg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.xwrap{grid-template-columns:1fr}}
 .erow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:26px 0;border-block:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .erow h3{font:600 clamp(20px,2vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
 .erow p{font:italic 300 17px Fraunces,Georgia,serif;color:var(--acc);margin:4px 0 0}
@@ -229,8 +247,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 28px;font-size:14px;color
 @keyframes fxdrift{to{transform:translate(-5vmax,4vmax) scale(1.12)}}
 .fx-prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--ember),var(--acc),hsl(38 95% 66%));transform-origin:0 50%;scale:var(--p,0) 1;pointer-events:none}
 h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cards a:hover{box-shadow:0 0 0 1px var(--acc),0 14px 40px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
-.cards a{transition:border-color .15s,box-shadow .25s}
+.cards a:hover,.xcard:hover{box-shadow:0 0 0 1px var(--acc),0 14px 40px -14px color-mix(in srgb,var(--acc) 60%,transparent)}
+.cards a,.xcard{transition:border-color .15s,box-shadow .25s}
 .call,.pill,.send{transition:scale .15s,box-shadow .25s}
 .call:hover,.send:hover{box-shadow:0 0 24px -4px color-mix(in srgb,var(--acc) 70%,transparent)}
 .call:active,.pill:active,.send:active{scale:.95}
@@ -398,8 +416,30 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
       </div>
     </section>
 
+    <section id="recent">
+      <div class="sh"><span class="n">06</span><div style="flex:1"><h2>Recently</h2><p>Follow along on X, or ask me anything anonymously.</p></div></div>
+      <div class="xwrap">
+        <div class="xcard">
+          <img class="xav" src="avatar.jpg" width="56" height="56" alt="Yashwanth's profile picture" loading="lazy" decoding="async">
+          <div class="xid"><b>Yashwanth</b><span>@Yashprabhu01</span></div>
+          <p>Swims, treks, cafes and whatever I'm building this week. I post often on X.</p>
+          <a class="send" href="https://x.com/Yashprabhu01">Follow on X ↗</a>
+        </div>
+        <form class="ama" id="aform" novalidate>
+          <p class="meta"><span class="acc">Ask me anything</span> · anonymous</p>
+          <h3>Got a question? Ask it anonymously.</h3>
+          <p class="s">No name or email needed. Your message comes straight to my inbox.</p>
+          <label class="vh" for="a-msg">Your anonymous message</label>
+          <textarea id="a-msg" name="message" maxlength="1000" required placeholder="Ask about my work, my career, what I'm building, or anything else."></textarea>
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="arow"><span class="meta" id="a-count">0 / 1000</span><button class="send" type="submit" id="a-send">Send anonymously →</button></div>
+          <p class="fmsg" id="a-out" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <section id="education">
-      <div class="sh"><span class="n">06</span><h2>Education</h2></div>
+      <div class="sh"><span class="n">07</span><h2>Education</h2></div>
       <div class="erow">
         <div><h3>PES University, Bengaluru</h3><p>B.Tech, Electrical and Electronics Engineering · Minors in AI/ML and Cloud</p></div>
         <time class="when">2021 – 2025</time>
@@ -407,12 +447,12 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
     </section>
 
     <section id="stack">
-      <div class="sh"><span class="n">07</span><h2>Stack</h2></div>
+      <div class="sh"><span class="n">08</span><h2>Stack</h2></div>
       <div class="srows" id="slist"></div>
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="n">08</span><h2>Contact</h2></div>
+      <div class="sh"><span class="n">09</span><h2>Contact</h2></div>
       <div class="cbox">
         <p class="meta">Say hello</p>
         <h3>Tell me what you're building.</h3>
@@ -425,6 +465,7 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
           </div>
           <fieldset class="who"><legend>I'm a</legend><div class="opts"><label><input type="radio" name="who" value="Recruiter" checked><span>Recruiter</span></label><label><input type="radio" name="who" value="Engineer"><span>Engineer</span></label><label><input type="radio" name="who" value="Founder"><span>Founder</span></label><label><input type="radio" name="who" value="Something else"><span>Something else</span></label></div></fieldset>
           <label for="f-msg">Message<textarea id="f-msg" name="message" required placeholder="Tell me what you're building, or what role you're hiring for."></textarea></label>
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="send" type="submit" id="f-send">Send message →</button>
           <p class="fmsg" id="f-out" role="status"></p>
         </form>
@@ -451,7 +492,7 @@ h1 .nm{background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 75%,var(--emb
   <div class="wrap">
     <div class="fgrid">
       <div><p class="fbig">Yashwanth Prabhu</p><p style="margin:0">Wires to weights. EEE grad, ex-fintech engineer, former barista.</p></div>
-      <div><h4 class="meta">Site</h4><ul><li><a href="#history">About me</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#beyond">Beyond code</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4 class="meta">Site</h4><ul><li><a href="#history">About me</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#beyond">Beyond code</a></li><li><a href="#recent">Recently</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4 class="meta">Connect</h4><ul><li><a href="https://linkedin.com/in/yashwanthprabhu">LinkedIn</a></li><li><a href="https://x.com/Yashprabhu01">X / Twitter</a></li><li><a href="mailto:yashwanthprabhu2021@gmail.com">Email</a></li></ul></div>
       <div><h4 class="meta">Now</h4><ul><li>Building Careledger</li><li>Robots and embedded systems</li></ul></div>
     </div>
@@ -557,25 +598,53 @@ const links=[...toc.querySelectorAll('a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
 sections.forEach(sec=>io.observe(sec));
 
-/* contact form: Web3Forms delivers each message to the inbox tied to FORM_KEY */
+/* forms: Web3Forms delivers each submission to the inbox tied to FORM_KEY (public by design).
+   Both forms include a hidden "botcheck" box that people never see; bots that tick it are dropped. */
 const FORM_KEY='29da31be-a966-4299-8b91-fb2dc8584397';
-const cf=document.getElementById('cform'),out=document.getElementById('f-out'),sendBtn=document.getElementById('f-send');
-const say=(t,c)=>{out.className='fmsg '+(c||'');out.textContent=t};
-const fail='Sorry, the message couldn\u2019t be sent right now. Please use the email link below instead.';
-cf.addEventListener('submit',async ev=>{
- ev.preventDefault();
- const d=Object.fromEntries(new FormData(cf));
- if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please add your name, a valid email and a message.','err');return}
- if(!FORM_KEY){say(fail,'err');return}
- sendBtn.disabled=true;say('Sending\u2026');
+const sendToInbox=async fields=>{
+ if(!FORM_KEY)return false;
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Portfolio message from '+d.name+' ('+d.who+')',from_name:'Portfolio site',name:d.name,email:d.email,replyto:d.email,who:d.who,message:d.message})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,...fields})});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success){cf.reset();say('Thanks, '+d.name.trim().split(' ')[0]+'. Your message is on its way and I\u2019ll reply by email.','ok')}
-  else say(fail,'err');
- }catch(e){say(fail,'err')}
- finally{sendBtn.disabled=false}
-});
+  return r.ok&&j.success===true;
+ }catch(e){return false}
+};
+const status=(el,text,kind)=>{el.className='fmsg '+(kind||'');el.textContent=text};
+
+/* contact form */
+{
+ const cf=document.getElementById('cform'),out=document.getElementById('f-out'),btn=document.getElementById('f-send');
+ const fail='Sorry, the message couldn\u2019t be sent right now. Please use the email link below instead.';
+ cf.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const d=Object.fromEntries(new FormData(cf));
+  if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){status(out,'Please add your name, a valid email and a message.','err');return}
+  if(d.botcheck){cf.reset();return}
+  btn.disabled=true;status(out,'Sending\u2026');
+  const ok=await sendToInbox({subject:'Portfolio message from '+d.name+' ('+d.who+')',from_name:'Portfolio site',name:d.name,email:d.email,replyto:d.email,who:d.who,message:d.message});
+  btn.disabled=false;
+  if(ok){cf.reset();status(out,'Thanks, '+d.name.trim().split(' ')[0]+'. Your message is on its way and I\u2019ll reply by email.','ok')}
+  else status(out,fail,'err');
+ });
+}
+
+/* ask me anything: anonymous, so no name or email is collected */
+{
+ const af=document.getElementById('aform'),msg=document.getElementById('a-msg'),out=document.getElementById('a-out'),btn=document.getElementById('a-send'),count=document.getElementById('a-count');
+ const showCount=()=>{count.textContent=msg.value.length+' / '+msg.maxLength};
+ msg.addEventListener('input',showCount);
+ af.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const text=msg.value.trim();
+  if(text.length<3){status(out,'Type a message first.','err');return}
+  if(af.botcheck.checked){af.reset();showCount();return}
+  btn.disabled=true;status(out,'Sending\u2026');
+  const ok=await sendToInbox({subject:'Anonymous message from your portfolio',from_name:'Anonymous (portfolio)',message:text});
+  btn.disabled=false;
+  if(ok){af.reset();showCount();status(out,'Sent anonymously. Thanks for asking!','ok')}
+  else status(out,'Sorry, it couldn\u2019t be sent right now. Please try again in a bit.','err');
+ });
+}
 
 /* resume viewer + download */
 const rv=document.getElementById('rv'),rvNote=document.getElementById('rv-note'),rvImg=rv.querySelector('img[data-src]');
@@ -606,9 +675,9 @@ document.getElementById('rv-dl').addEventListener('click',async e=>{
  if(!still){
   root.classList.add('fx');
   document.querySelectorAll('.hero .toprow,.hero .hgrid>div>:not(.bul),.hero .bul li,.hero .portrait,.hero .strip').forEach((el,i)=>{el.classList.add('fx-h');el.style.animationDelay=(i*70)+'ms'});
-  const targets=document.querySelectorAll('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.cafe,.erow,.srow,.cbox>*,.cards>*,.fgrid>*');
+  const targets=document.querySelectorAll('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.cafe,.xwrap>*,.erow,.srow,.cbox>*,.cards>*,.fgrid>*');
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  targets.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.srow,.cbox>*,.cards>*,.fgrid>*'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6));el.classList.add('fx-r');rio.observe(el)});
+  targets.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches('.sh,.two>*,.intro>*,.row,.plist>li,.nlist li,.xwrap>*,.srow,.cbox>*,.cards>*,.fgrid>*'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6));el.classList.add('fx-r');rio.observe(el)});
 
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
    addEventListener('pointermove',e=>{bg.style.setProperty('--mx',e.clientX);bg.style.setProperty('--my',e.clientY);bg.classList.add('m')},{passive:true});
